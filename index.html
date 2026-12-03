@@ -500,7 +500,7 @@ function render(){
   $('#week').innerHTML=wk;
   const srt=[...T].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
   $('#list').innerHTML=srt.length?srt.map(a=>`<li class="${a.done?'done':''}${a.id===popId?' pop':''}" data-id="${a.id}" style="--c:${col(a)}"><button class="chk" aria-label="Toggle done"></button><div><span class="ti">${esc(a.title)}</span><span class="meta" style="--c:${col(a)}"><i class="dot"></i>${lab(a)}${a.time?' · '+t12(tmin(a.time)):''} · ${fmt(a.dur)}</span></div><button class="x" aria-label="Delete">×</button></li>`).join(''):'<li class="empty">Nothing planned yet — start with one small win.</li>';
-  const SS=T.filter(isStudy),pl=SS.reduce((a,b)=>a+b.dur,0),dn=SS.filter(a=>a.done),dm=dn.reduce((a,b)=>a+b.dur,0),p=pl?dm/pl:0;
+  const SS=T.filter(a=>isStudy(a)&&a.g&&TG[a.g]),pl=SS.reduce((a,b)=>a+b.dur,0),dn=SS.filter(a=>a.done),dm=dn.reduce((a,b)=>a+b.dur,0),p=pl?dm/pl:0;
   $('#arc').style.strokeDashoffset=326.7*(1-p);
   setPct(Math.round(p*100));
   $('#tcount').textContent=dn.length+'/'+SS.length+' done';
